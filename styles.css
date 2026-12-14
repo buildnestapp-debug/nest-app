@@ -1,4 +1,20 @@
 :root {
+  /* Nest V2 brand palette */
+  --v2-emerald: #1fa060;
+  --v2-lime: #c9ff52;
+  --v2-dark: #152b24;
+  --v2-dark-soft: #1c3a30;
+  --v2-button-ink: #1c2422;
+  --v2-on-dark: #cfe0d7;
+  --v2-mint-scene: #b5dec2;
+  --v2-ground: #93c9a4;
+  --v2-paid-mint: #e3f3e9;
+  --v2-paid-text: #1a7a4a;
+  --v2-border: #e5dfd8;
+  --v2-muted: #73766e;
+  --v2-orange: #f26b3a;
+
+  /* Existing site tokens retained until each component is remapped */
   --green: #2e4a43;
   --green-d: #243b35;
   --green-2: #3b5a52;
