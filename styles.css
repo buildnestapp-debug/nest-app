@@ -125,6 +125,8 @@ nav.scrolled {
   width: auto;
   max-width: 132px;
   display: block;
+  filter: brightness(0) invert(1);
+  transition: filter 0.3s ease;
 }
 .nav-links {
   display: flex;
@@ -135,9 +137,9 @@ nav.scrolled {
 .nav-links a {
   font-size: 16px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--v2-on-dark);
   text-decoration: none;
-  transition: opacity 0.2s;
+  transition: color 0.25s ease, opacity 0.2s;
 }
 .nav-links a:hover {
   opacity: 0.65;
@@ -146,14 +148,26 @@ nav.scrolled {
   justify-self: end;
   border-radius: 12px;
   padding: 14px 23px;
+  background: var(--v2-lime);
+  color: var(--v2-button-ink);
+}
+nav.scrolled .nav-in .logo {
+  filter: none;
+}
+nav.scrolled .nav-links a {
+  color: var(--v2-emerald);
+}
+nav.scrolled .btn.nav-cta {
+  background: var(--v2-emerald);
+  color: var(--white);
 }
 .nav-toggle {
   display: none;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(46, 74, 67, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(28, 58, 48, 0.72);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -166,10 +180,17 @@ nav.scrolled {
   width: 19px;
   height: 2px;
   border-radius: 99px;
-  background: var(--green);
+  background: var(--v2-lime);
   transition:
     transform 0.25s ease,
     opacity 0.2s ease;
+}
+nav.scrolled .nav-toggle {
+  border-color: rgba(46, 74, 67, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+nav.scrolled .nav-toggle span {
+  background: var(--v2-emerald);
 }
 .nav-toggle.open span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -213,17 +234,17 @@ nav.scrolled {
 /* HERO */
 .hero {
   background:
+    radial-gradient(circle at 22% 18%, rgba(31, 160, 96, 0.2), transparent 38%),
     linear-gradient(
       90deg,
-      rgba(250, 248, 245, 0.98) 0%,
-      rgba(250, 248, 245, 0.94) 42%,
-      rgba(250, 248, 245, 0.64) 58%,
-      rgba(250, 248, 245, 0.12) 78%,
-      rgba(250, 248, 245, 0) 100%
+      rgba(21, 43, 36, 0.99) 0%,
+      rgba(21, 43, 36, 0.97) 46%,
+      rgba(21, 43, 36, 0.88) 66%,
+      rgba(21, 43, 36, 0.7) 100%
     ),
     url("assets/images/hero-interior.jpg") center/cover no-repeat;
   overflow: hidden;
-  border-bottom: 1px solid rgba(46, 74, 67, 0.08);
+  border-bottom: 1px solid rgba(201, 255, 82, 0.1);
 }
 .hero-grid {
   display: grid;
@@ -240,17 +261,15 @@ nav.scrolled {
   padding: 62px 40px 54px 0;
 }
 .hero .eyebrow {
-  color: var(--green);
+  color: var(--v2-lime);
   font-size: 13px;
   letter-spacing: 0.15em;
 }
 .hero h1 {
   font-size: clamp(42px, 4vw, 52px);
   font-weight: 800;
-  color: var(--green);
-  text-shadow:
-    0 1px 1px rgba(255, 255, 255, 0.72),
-    0 3px 14px rgba(36, 59, 53, 0.1);
+  color: var(--white);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.22);
   margin: 18px 0 18px;
   max-width: 650px;
 }
@@ -258,8 +277,8 @@ nav.scrolled {
   font-size: 16.5px;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--ink);
-  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.78);
+  color: var(--v2-on-dark);
+  text-shadow: none;
   max-width: 570px;
   margin-bottom: 24px;
 }
@@ -268,32 +287,32 @@ nav.scrolled {
   max-width: 570px;
   margin: -2px 0 24px;
   padding: 16px 20px 15px 48px;
-  border: 1px solid rgba(46, 74, 67, 0.11);
-  border-left: 4px solid #7aa99d;
+  border: 1px solid rgba(207, 224, 215, 0.16);
+  border-left: 4px solid var(--v2-lime);
   border-radius: 6px 14px 14px 6px;
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow: 0 16px 38px -32px rgba(36, 59, 53, 0.7);
+  background: rgba(28, 58, 48, 0.82);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(8px);
 }
 .hero-risk-mark {
   position: absolute;
   top: 7px;
   left: 17px;
-  color: #68a486;
+  color: var(--v2-lime);
   font-family: Georgia, serif;
   font-size: 38px;
   line-height: 1;
 }
 .hero-risk blockquote {
   margin: 0;
-  color: var(--ink);
+  color: var(--white);
   font-size: 13.5px;
   font-weight: 550;
   line-height: 1.55;
 }
 .hero-risk figcaption {
   margin-top: 7px;
-  color: var(--green);
+  color: var(--v2-on-dark);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -338,14 +357,31 @@ nav.scrolled {
   min-width: 0;
   height: 54px;
   border-radius: 8px 0 0 8px;
-  border-color: #cfcfc8;
+  border-color: rgba(255, 255, 255, 0.24);
   padding: 0 18px;
+}
+.hero .form input:focus {
+  border-color: var(--v2-emerald);
+  box-shadow: 0 0 0 3px rgba(31, 160, 96, 0.28);
 }
 .hero .form .btn {
   height: 54px;
   border-radius: 0 8px 8px 0;
   padding: 0 28px;
   white-space: nowrap;
+  background: var(--v2-lime);
+  color: var(--v2-button-ink);
+}
+.hero .form .btn:hover,
+.btn.nav-cta:hover {
+  background: #d5ff75;
+  color: var(--v2-button-ink);
+  box-shadow: 0 10px 24px -10px rgba(201, 255, 82, 0.62);
+}
+nav.scrolled .btn.nav-cta:hover {
+  background: #188a52;
+  color: var(--white);
+  box-shadow: 0 10px 24px -10px rgba(31, 160, 96, 0.58);
 }
 .msg {
   position: absolute;
@@ -449,7 +485,7 @@ nav.scrolled {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--green);
+  color: var(--v2-on-dark);
 }
 .hero-benefit svg {
   width: 34px;
@@ -466,6 +502,8 @@ nav.scrolled {
   height: 38px;
   flex: 0 0 38px;
   object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }
 .hero-benefit span {
   font-size: 12.5px;
@@ -483,7 +521,20 @@ nav.scrolled {
   padding: 42px 42px 18px;
   overflow: hidden;
 }
+.phone-wrap::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -34px;
+  bottom: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(31, 160, 96, 0.3), rgba(31, 160, 96, 0) 68%);
+  pointer-events: none;
+}
 .phone-static {
+  position: relative;
+  z-index: 1;
   display: block;
   width: min(100%, 380px);
   height: auto;
@@ -2399,12 +2450,13 @@ footer {
 @media (max-width: 860px) {
   .hero {
     background:
+      radial-gradient(circle at 50% 10%, rgba(31, 160, 96, 0.2), transparent 38%),
       linear-gradient(
         180deg,
-        rgba(250, 248, 245, 0.94) 0%,
-        rgba(250, 248, 245, 0.86) 38%,
-        rgba(250, 248, 245, 0.52) 70%,
-        rgba(250, 248, 245, 0.4) 100%
+        rgba(21, 43, 36, 0.99) 0%,
+        rgba(21, 43, 36, 0.96) 42%,
+        rgba(21, 43, 36, 0.86) 72%,
+        rgba(21, 43, 36, 0.74) 100%
       ),
       url("assets/images/hero-interior.jpg") center/cover no-repeat;
   }
@@ -2595,6 +2647,7 @@ footer {
     padding: 12px 14px;
     border-radius: 10px;
     font-weight: 600;
+    color: var(--v2-emerald);
   }
   .nav-links a:hover {
     background: var(--sage-tint);
